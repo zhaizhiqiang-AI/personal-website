@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark">
+  <meta name="description" content="付款后页面没有返回结果，用户该再付一次吗？一份关于原订单入口、支付状态确认与重试边界的产品推演。">
+  <title>支付结果未知时，如何避免重复提交？ · 产品案例集</title><link rel="stylesheet" href="product.css"><script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="icon-order" viewBox="0 0 48 48"><path d="M13 7H35V40L31 37 27 40 24 37 20 40 16 37 13 40Z"/><path d="M19 16H29M19 23H29M19 30H25"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 15V25L30 29"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M17 17H19M23 17H31M17 24H19M23 24H31M17 31H19M23 31H31"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 48 48"><path d="M13 17H29A8 8 0 0 1 37 25V27A8 8 0 0 1 29 35H16"/><path d="M20 10L13 17 20 24"/></symbol>
+  </defs></svg>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html">产品案例集</a><nav class="nav" aria-label="页面导航"><ul><li><a href="case-payment.html" aria-current="page">案例</a></li><li><a href="about.html">关于</a></li><li><a href="contact.html">联系</a></li></ul></nav></div></header>
+  <main class="wrap">
+    <a class="case-back home-return" href="index.html"><span aria-hidden="true">←&nbsp;</span>返回首页</a>
+    <article aria-labelledby="case-title">
+      <header class="case-header"><span class="case-label">产品推演 · 非上线项目</span><h1 id="case-title">付款后没收到结果，<br>该再付一次吗？</h1><p class="case-verdict"><strong>先查原订单。只有确认未支付且可以重试，才再次开放付款。</strong></p></header>
+
+      <section class="compare" aria-label="原流程与调整后流程对照">
+        <input class="compare-radio" type="radio" name="payment-flow" id="original"><input class="compare-radio" type="radio" name="payment-flow" id="revised" checked>
+        <div class="compare-switch" role="group" aria-label="选择流程版本"><label for="original">原流程（假设）</label><label for="revised">调整后</label></div>
+        <div class="flow-track">
+          <div class="flow-node common-flow"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-order"/></svg></span><p>提交付款</p></div>
+          <span class="flow-arrow common-arrow" aria-hidden="true"><svg viewBox="0 0 60 12"><path d="M0 6H56M50 1L57 6 50 11"/></svg></span>
+          <div class="flow-stage original-stage">
+            <div class="flow-node branch-start"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-order"/></svg></span><p>提交付款</p></div>
+            <span class="flow-arrow branch-first-arrow" aria-hidden="true"><svg viewBox="0 0 60 12"><path d="M0 6H56M50 1L57 6 50 11"/></svg></span>
+            <div class="flow-node dynamic-node current"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-clock"/></svg></span><p>没收到结果</p></div>
+            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 60 12"><path d="M0 6H56M50 1L57 6 50 11"/></svg></span>
+            <div class="flow-node dynamic-node"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-retry"/></svg></span><p>重新支付</p></div>
+          </div>
+          <div class="flow-stage revised-stage">
+            <div class="flow-node branch-start"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-order"/></svg></span><p>提交付款</p></div>
+            <span class="flow-arrow branch-first-arrow" aria-hidden="true"><svg viewBox="0 0 60 12"><path d="M0 6H56M50 1L57 6 50 11"/></svg></span>
+            <div class="flow-node dynamic-node current"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-clock"/></svg></span><p>结果确认中</p></div>
+            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 60 12"><path d="M0 6H56M50 1L57 6 50 11"/></svg></span>
+            <div class="flow-node dynamic-node"><span class="node-circle"><svg aria-hidden="true"><use href="#icon-list"/></svg></span><p>查看原订单</p></div>
+          </div>
+        </div>
+        <div class="reason-wrap" aria-live="polite"><span class="reason reason-original">用户不知道上一笔有没有成功，可能再次提交。</span><span class="reason reason-revised">把“暂时未知”与“支付失败”分开，用户离开后还能回来查。</span></div>
+      </section>
+
+
+      <div class="case-reading">
+        <section class="reading-section"><h2>为什么不直接重试？</h2>
+          <p>支付请求超时，只能说明页面没收到结果。钱可能已经扣了。此时显示“支付失败”，等于让用户靠再付一次去验证上一笔。</p>
+          <p>但一直转圈也有代价。真正没付成功的人要多等一步，还可能放弃订单。因此，我会<strong>把查询入口留在原订单上</strong>，让用户能离开，也能回来继续。</p>
+        </section>
+        <section class="reading-section"><h2>不同结果，下一步也不同</h2>
+          <dl class="metric-list">
+            <div><dt>仍在确认</dt><dd>显示原订单和查询入口。长时间未确认时，提供人工客服入口。</dd></div>
+            <div><dt>已支付</dt><dd>直接展示订单详情，关闭付款入口。</dd></div>
+            <div><dt>确认未支付</dt><dd>核实上一笔已经结束、订单仍可支付，再允许重试。</dd></div>
+          </dl><p>页面只能引导操作。服务端还需要核对渠道状态，防止同一笔请求被重复执行。</p>
+        </section>
+        <section class="reading-section"><h2>如何判断改动有效？</h2>
+          <p>如果只是把重试入口藏起来，重复提交自然会下降。因此要把两项指标放在一起看。</p>
+          <dl class="metric-list"><div><dt>重复提交率</dt><dd>结果一度未知的订单中，在确认前再次提交付款的订单占比。</dd></div><div><dt>重试成功率</dt><dd>确认失败且可重试的订单中，在观察期内再次支付成功的订单占比。</dd></div></dl>
+          <p>用相同的观察窗口比较两版流程。若重复提交减少，重试成功率也下滑，就回看确认耗时和重试入口的可见性。</p>
+        </section>
+      </div>
+      <nav class="case-end" aria-label="案例后续操作"><a href="contact.html">联系我 <span class="arrow" aria-hidden="true">→</span></a><a class="home-return" href="index.html">返回首页 <span class="arrow" aria-hidden="true">↑</span></a></nav>
+    </article>
+  </main>
+  <script>
+    (()=>{
+      const choices=[...document.querySelectorAll('input[name="payment-flow"]')];
+      const restore=()=>{try{return sessionStorage.getItem('pm-case-flow');}catch{return null;}};
+      const saved=restore();
+      if(choices.some(input=>input.id===saved))document.getElementById(saved).checked=true;
+      choices.forEach(input=>input.addEventListener('change',()=>{if(input.checked){try{sessionStorage.setItem('pm-case-flow',input.id);}catch{}}}));
+      if(document.referrer&&history.length>1){
+        const ref=new URL(document.referrer);
+        if(ref.origin===location.origin&&ref.pathname.endsWith('/index.html')){
+          document.querySelectorAll('.home-return').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();history.back();}));
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
