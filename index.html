@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="陈晓的个人作品选：项目展示、开发记录、自媒体入口与联系方式。">
+  <meta name="description" content="陈晓的个人网站：项目展示、自媒体入口、关于我与联系方式。">
   <title>陈晓 · 个人网站</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -25,16 +25,13 @@
   </header>
 
   <main>
-    <section class="container hero" aria-label="简介">
-      <h1><span class="line">陈晓，</span><span class="line">全栈开发工程师。</span></h1>
+    <section class="container hero" aria-labelledby="hero-title">
+      <h1 id="hero-title"><span class="line">陈晓，</span><span class="line">全栈开发工程师。</span></h1>
       <p class="hero-intro">热爱技术与设计，专注于构建优雅、高效且用户友好的 Web 应用。</p>
     </section>
 
     <section class="container home-projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">作品选</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
+      <div class="section-head"><h2 id="projects-title">精选项目</h2><span class="rule" aria-hidden="true"></span></div>
       <ul class="project-list">
         <li class="project-row featured">
           <span class="project-index" aria-hidden="true">01</span>
@@ -60,43 +57,29 @@
             <p class="project-role">我独立完成桌面端开发，基于 Electron 与 TypeScript。</p>
           </div>
         </li>
-        <li class="project-row">
-          <span class="project-index" aria-hidden="true">04</span>
-          <h3 class="project-name"><a href="projects.html#assistant">AI 智能助手</a></h3>
-          <div class="project-detail">
-            <p class="project-desc">基于大语言模型的对话助手，支持文档问答与联网搜索，帮助团队快速找到所需信息。</p>
-            <p class="project-role">我负责 FastAPI 服务与文档检索流程的搭建。</p>
-          </div>
-        </li>
       </ul>
-      <p class="section-more"><a href="projects.html">查看全部项目与开发分工 →</a></p>
+      <p class="section-more"><a href="projects.html">查看全部四个项目 →</a></p>
     </section>
 
-    <section class="container section" aria-labelledby="elsewhere-title">
-      <div class="section-head">
-        <h2 id="elsewhere-title">继续了解</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
+    <section class="container section" aria-labelledby="connect-title">
+      <div class="section-head"><h2 id="connect-title">内容与联系</h2><span class="rule" aria-hidden="true"></span></div>
       <ul class="project-list">
         <li class="project-row">
-          <span class="project-index" aria-hidden="true">↗</span>
+          <span class="muted" aria-hidden="true">内容</span>
           <h3 class="project-name"><a href="media.html">自媒体入口</a></h3>
-          <div class="project-detail"><p class="project-desc">代码、项目更新，以及后续的视频与技术分享，都汇总在这里。</p></div>
+          <div class="project-detail"><p class="project-desc">查看 GitHub 项目与更新；B 站和公众号入口将在账号确认后补充。</p></div>
         </li>
         <li class="project-row">
-          <span class="project-index" aria-hidden="true">→</span>
-          <h3 class="project-name"><a href="about.html">关于我</a></h3>
-          <div class="project-detail"><p class="project-desc">了解我的工作经历、做事方式，以及编程之外的兴趣。</p></div>
+          <span class="muted" aria-hidden="true">交流</span>
+          <h3 class="project-name"><a href="contact.html">联系我</a></h3>
+          <div class="project-detail"><p class="project-desc">项目合作、技术交流或网站建议，可以通过 GitHub 或项目 Issue 留言。</p></div>
         </li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 陈晓</p>
-      <a class="back-top" href="#top">回到顶部 ↑</a>
-    </div>
+    <div class="container footer-inner"><p>© 2026 陈晓</p><a class="back-top" href="#top">回到顶部 ↑</a></div>
   </footer>
 </body>
 </html>
