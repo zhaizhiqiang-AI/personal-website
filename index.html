@@ -1,85 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="陈晓的个人网站：项目展示、自媒体入口、关于我与联系方式。">
-  <title>陈晓 · 个人网站</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark">
+  <meta name="description" content="从一次支付超时，看产品经理如何判断、取舍和验证。">
+  <title>产品经理 · 产品案例集</title><link rel="stylesheet" href="product.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="返回首页">陈晓</a>
-      <nav class="nav" aria-label="页面导航">
-        <ul>
-          <li><a href="index.html" aria-current="page">首页</a></li>
-          <li><a href="projects.html">项目</a></li>
-          <li><a href="media.html">自媒体</a></li>
-          <li><a href="about.html">关于</a></li>
-          <li><a href="contact.html">联系</a></li>
-        </ul>
-      </nav>
+  <header class="site-header" id="top"><div class="wrap header-inner"><a class="brand" href="index.html">产品案例集</a><nav class="nav" aria-label="页面导航"><ul><li><a href="case-payment.html">案例</a></li><li><a href="about.html">关于</a></li><li><a href="contact.html">联系</a></li></ul></nav></div></header>
+
+<main class="wrap landing">
+  <section class="intro">
+    <h1>产品经理<span>。</span></h1>
+    <p>我关注用户在关键一步的犹豫。<br>从一次支付超时，看我如何做产品决策。</p>
+  </section>
+  <article class="feature" id="case-overview">
+    <div class="summary">
+      <div class="case-label">01　/　产品推演 · 非上线项目</div>
+      <h2>付款后没收到结果，<br>该再付一次吗？</h2>
+      <p>一次超时，两种处理方式。<br>比较它们给用户带来的不同选择。</p>
+      <a class="read" href="case-payment.html">阅读案例 <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-  </header>
-
-  <main>
-    <section class="container hero" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span class="line">陈晓，</span><span class="line">全栈开发工程师。</span></h1>
-      <p class="hero-intro">热爱技术与设计，专注于构建优雅、高效且用户友好的 Web 应用。</p>
-    </section>
-
-    <section class="container home-projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-head"><h2 id="projects-title">精选项目</h2><span class="rule" aria-hidden="true"></span></div>
-      <ul class="project-list">
-        <li class="project-row featured">
-          <span class="project-index" aria-hidden="true">01</span>
-          <h3 class="project-name"><a href="projects.html#commerce">轻电商小程序</a></h3>
-          <div class="project-detail">
-            <p class="project-desc">把商品管理、购物车、在线支付和订单追踪放进同一个小程序，让用户从浏览到下单不用离开页面。</p>
-            <p class="project-role">我负责前端页面与 Node.js 接口开发，以及订单状态流转的设计。</p>
-          </div>
-        </li>
-        <li class="project-row">
-          <span class="project-index" aria-hidden="true">02</span>
-          <h3 class="project-name"><a href="projects.html#dashboard">数据可视化平台</a></h3>
-          <div class="project-detail">
-            <p class="project-desc">将多个数据源接入同一块实时大屏，支持自定义图表配置，方便运营比较每天业务数据的变化。</p>
-            <p class="project-role">我负责 React 前端与 ECharts 图表配置，实现了 WebSocket 实时数据更新。</p>
-          </div>
-        </li>
-        <li class="project-row">
-          <span class="project-index" aria-hidden="true">03</span>
-          <h3 class="project-name"><a href="projects.html#notes">极简笔记应用</a></h3>
-          <div class="project-detail">
-            <p class="project-desc">支持 Markdown 与多端同步的轻量笔记工具，尽量隐藏界面元素，让注意力停留在文字本身。</p>
-            <p class="project-role">我独立完成桌面端开发，基于 Electron 与 TypeScript。</p>
-          </div>
-        </li>
-      </ul>
-      <p class="section-more"><a href="projects.html">查看全部四个项目 →</a></p>
-    </section>
-
-    <section class="container section" aria-labelledby="connect-title">
-      <div class="section-head"><h2 id="connect-title">内容与联系</h2><span class="rule" aria-hidden="true"></span></div>
-      <ul class="project-list">
-        <li class="project-row">
-          <span class="muted" aria-hidden="true">内容</span>
-          <h3 class="project-name"><a href="media.html">自媒体入口</a></h3>
-          <div class="project-detail"><p class="project-desc">查看 GitHub 项目与更新；B 站和公众号入口将在账号确认后补充。</p></div>
-        </li>
-        <li class="project-row">
-          <span class="muted" aria-hidden="true">交流</span>
-          <h3 class="project-name"><a href="contact.html">联系我</a></h3>
-          <div class="project-detail"><p class="project-desc">项目合作、技术交流或网站建议，可以通过 GitHub 或项目 Issue 留言。</p></div>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner"><p>© 2026 陈晓</p><a class="back-top" href="#top">回到顶部 ↑</a></div>
-  </footer>
-</body>
-</html>
+    <div class="art" aria-hidden="true"><div class="rings"></div><svg class="receipt" viewBox="0 0 186 288" aria-hidden="true">
+          <defs><linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#41413f"/><stop offset="1" stop-color="#202225"/></linearGradient></defs><path d="M1 1H183V276L177 282 171 276 165 282 159 276 153 282 147 276 141 282 135 276 129 282 123 276 117 282 111 276 105 282 99 276 93 282 87 276 81 282 75 276 69 282 63 276 57 282 51 276 45 282 39 276 33 282 27 276 21 282 15 276 9 282 3 276 1 282Z" fill="url(#paper)" stroke="#41464B"/>
+          <circle cx="92" cy="84" r="30" fill="none" stroke="#DFC397" stroke-width="1.5"/><path d="M92 67V84L103 92" fill="none" stroke="#DFC397" stroke-width="1.5" stroke-linecap="round"/>
+          <text x="92" y="148" text-anchor="middle" fill="#F3F1EB" font-size="17">结果确认中</text>
+          <path d="M26 176H160" stroke="#686D72" stroke-dasharray="3 4"/>
+          <g stroke="#A0A5AA" opacity=".65"><path d="M34 202V250M40 202V250M48 202V250M55 202V250M64 202V250M70 202V250M79 202V250M86 202V250M91 202V250M101 202V250M107 202V250M117 202V250M122 202V250M133 202V250M140 202V250M147 202V250"/><path d="M38 202V250M60 202V250M96 202V250M128 202V250" stroke-width="2"/></g>
+          <text x="92" y="269" text-anchor="middle" fill="#B0B3B8" font-size="10">ORDER  /  0001</text>
+        </svg></div>
+  </article>
+</main><footer class="site-footer"><div class="wrap footer-inner"><a href="about.html">关于我 →</a><a href="contact.html">联系我 →</a></div></footer></body></html>
